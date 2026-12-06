@@ -1,5 +1,3 @@
-use std::process::exit;
-
 use proconio::{fastout, input, marker::Usize1};
 
 #[fastout]
@@ -18,28 +16,28 @@ fn main() {
         graph[v].push(u);
     }
 
-    let mut visited = vec![false; n];
-    visited[0] = true;
-    let mut k = 1;
-    dfs(0, &graph, &mut k, &mut visited);
-    println!("{}", k);
+    let mut ans = 1;
+    let mut seen = vec![false; n];
+    seen[0] = true;
+    dfs(0, &graph, &mut seen, &mut ans);
+
+    println!("{}", ans.min(1_000_000));
 }
 
-fn dfs(u: usize, graph: &Vec<Vec<usize>>, k: &mut usize, visited: &mut Vec<bool>) {
-    if *k > 100_0000 {
-        println!("1000000");
-        exit(0);
+fn dfs(v: usize, graph: &Vec<Vec<usize>>, seen: &mut Vec<bool>, ans: &mut usize) {
+    if *ans >= 1_000_000 {
+        return;
     }
-
-    let next = &graph[u];
-    for &v in next {
-        if visited[v] {
+    let next = &graph[v];
+    for &u in next {
+        if seen[u] {
             continue;
         }
 
-        visited[v] = true;
-        *k = *k + 1;
-        dfs(v, graph, k, visited);
-        visited[v] = false;
+        seen[u] = true;
+        *ans = *ans + 1;
+        dfs(u, graph, seen, ans);
+
+        seen[u] = false;
     }
 }
