@@ -1,38 +1,35 @@
-use std::collections::HashSet;
-
 use cp_utils::yes_no;
 use proconio::{fastout, input, marker::Bytes};
 
 #[fastout]
 fn main() {
     input! {
-        s: Bytes,
+        s: Bytes
     }
-    let mut v = Vec::new();
-    v.push(Vec::new());
-    let mut set = HashSet::new();
-    let mut last_idx = 0;
+    let mut v = vec![false; 26];
+    let mut stack = Vec::new();
     let mut ok = true;
-    for &c in &s {
-        if c != b'(' && c != b')' {
-            if set.contains(&c) {
-                ok = false;
-                break;
-            } else {
-                set.insert(c);
-                v[last_idx].push(c);
+    for i in 0..s.len() {
+        let c = s[i];
+        if c == b'(' {
+            stack.push(c);
+        } else if c == b')' {
+            while let Some(t) = stack.pop() {
+                if t == b'(' {
+                    break;
+                } else {
+                    v[(t - b'a') as usize] = false;
+                }
             }
-        } else if c == b'(' {
-            last_idx += 1;
-            v.push(Vec::new());
         } else {
-            for t in &v[last_idx] {
-                set.remove(t);
+            if v[(c - b'a') as usize] {
+                ok = false;
+            } else {
+                stack.push(c);
+                v[(c - b'a') as usize] = true;
             }
-            v.remove(last_idx);
-            last_idx -= 1;
         }
     }
 
-    yes_no(ok);
+    yes_no!(ok);
 }
