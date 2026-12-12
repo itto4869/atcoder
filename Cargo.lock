@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "abc281"
+name = "abc280"
 version = "0.1.0"
 dependencies = [
  "ac-library-rs",
@@ -319,12 +319,12 @@ dependencies = [
 [[package]]
 name = "cp_algorithm"
 version = "0.1.0"
-source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#3e031e24cd407c7c5b4e7f078834c5af719fd27b"
+source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#d12d1c4b41560f6d62f5d1544188ee58492b349f"
 
 [[package]]
 name = "cp_data_structure"
 version = "0.1.0"
-source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#3e031e24cd407c7c5b4e7f078834c5af719fd27b"
+source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#d12d1c4b41560f6d62f5d1544188ee58492b349f"
 dependencies = [
  "ac-library-rs",
 ]
@@ -332,22 +332,22 @@ dependencies = [
 [[package]]
 name = "cp_graph"
 version = "0.1.0"
-source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#3e031e24cd407c7c5b4e7f078834c5af719fd27b"
+source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#d12d1c4b41560f6d62f5d1544188ee58492b349f"
 
 [[package]]
 name = "cp_grid"
 version = "0.1.0"
-source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#3e031e24cd407c7c5b4e7f078834c5af719fd27b"
+source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#d12d1c4b41560f6d62f5d1544188ee58492b349f"
 
 [[package]]
 name = "cp_math"
 version = "0.1.0"
-source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#3e031e24cd407c7c5b4e7f078834c5af719fd27b"
+source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#d12d1c4b41560f6d62f5d1544188ee58492b349f"
 
 [[package]]
 name = "cp_utils"
 version = "0.1.0"
-source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#3e031e24cd407c7c5b4e7f078834c5af719fd27b"
+source = "git+https://github.com/itto4869/cp_library.git?branch=rust-1.89.0#d12d1c4b41560f6d62f5d1544188ee58492b349f"
 
 [[package]]
 name = "deprecate-until"
