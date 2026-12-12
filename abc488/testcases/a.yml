@@ -1,0 +1,40 @@
+---
+type: Batch
+timelimit: ~
+match: Lines
+
+cases:
+  - name: sample1
+    in: |
+      AO
+      BB
+      AB
+    out: |
+      Yes
+  - name: sample2
+    in: |
+      FO
+      LD
+      OO
+    out: |
+      No
+  - name: sample3
+    in: |
+      XY
+      AB
+      YA
+    out: |
+      Yes
+  - name: sample4
+    in: |
+      AB
+      CD
+      CA
+    out: |
+      No
+
+extend:
+  - type: Text
+    path: "./a"
+    in: /in/*.txt
+    out: /out/*.txt

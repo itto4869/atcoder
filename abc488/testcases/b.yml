@@ -1,0 +1,27 @@
+---
+type: Batch
+timelimit: ~
+match: Lines
+
+cases:
+  - name: sample1
+    in: |
+      programming
+    out: |
+      pirnogma
+  - name: sample2
+    in: |
+      mississippi
+    out: |
+      pism
+  - name: sample3
+    in: |
+      atcoderbeginnercontest
+    out: |
+      oainbdcsetgr
+
+extend:
+  - type: Text
+    path: "./b"
+    in: /in/*.txt
+    out: /out/*.txt
