@@ -1,0 +1,30 @@
+---
+type: Batch
+timelimit: ~
+match: Lines
+
+cases:
+  - name: sample1
+    in: |
+      FLFRRFLF
+      3 148
+    out: |
+      34
+  - name: sample2
+    in: |
+      FF
+      100 10000000000
+    out: |
+      10000000000
+  - name: sample3
+    in: |
+      FFFLLLFRFFFLFFFFFRFFFFFFFFFFLFFRRFLFFFFFFFFFRFFFFF
+      74 998244353998244353
+    out: |
+      138971
+
+extend:
+  - type: Text
+    path: "./f"
+    in: /in/*.txt
+    out: /out/*.txt
