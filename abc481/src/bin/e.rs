@@ -1,4 +1,3 @@
-use std::cmp::Ordering::{Equal, Greater, Less};
 use cp_algorithm::polar_angle_sort;
 use proconio::{fastout, input};
 
@@ -12,24 +11,23 @@ fn main() {
             n: usize,
             xy: [(i64, i64); n],
         }
-        let p = polar_angle_sort(&xy).repeat(2);
-        let mut r = 1;
+        let v = polar_angle_sort(&xy);
+        let v = v.repeat(2);
+        let mut l = 0;
+        let mut r = 0;
         let mut ans = 0;
-        for l in 0..n {
-            r = r.max(l + 1);
-            let (x, y) = p[l];
+        while l < n && r < (l + n) {
+            let (xl, yl) = v[l];
+            let (xr, yr) = v[r];
 
-            while r < l + n {
-                let (u, v) = p[r];
-                if x * v <= y * u {
-                    break;
-                }
+            if (xl * yr - xr * yl) < 0 {
+                l += 1;
+            } else {
+                ans = ans.max(r - l + 1);
                 r += 1;
             }
-            ans = ans.max(r - l);
         }
 
         println!("{}", ans);
     }
-
 }
