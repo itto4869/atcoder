@@ -6,19 +6,31 @@ fn main() {
         n: usize,
     }
     let mut ans = 0;
-    let mut x = 3;
-    let mut v = Vec::new();
-    v.push(0);
-    v.push(1);
-    v.push(2);
-    while x * (x + 1) * (x + 2) <= n {
-        v.push(v.last().unwrap() * x);
+    for a in 1..=1_000_000 {
+        let mut k = 3;
+        let mut nn = n / a / (a + 1) / (a + 2);
+        while nn > 0 {
+            let mut ok = 0;
+            let mut ng = 1_000_000_000;
+            while (ng - ok) > 1 {
+                let mid = (ok + ng) / 2;
+                let mut s = n;
+                for i in 0..k {
+                    s /= a + i * mid;
+                }
+
+                if s > 0 {
+                    ok = mid;
+                } else {
+                    ng = mid;
+                }
+            }
+
+            ans += ok;
+            nn /= a + k;
+            k += 1;
+        }
     }
-    while x * (x + 1) * (x + 2) <= n {
-        let a = v[x];
-        let idx = v[..=x].partition_point(|&p | a - p < n);
-        let d = x - idx + 1;
-        let k = (d - 1) / 2;
-        
-    }
+
+    println!("{}", ans);
 }
