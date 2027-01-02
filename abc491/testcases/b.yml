@@ -1,0 +1,24 @@
+---
+type: Batch
+timelimit: ~
+match: Lines
+
+cases:
+  - name: sample1
+    in: |
+      8
+      40 10 50 50 30 40 20 40
+    out: |
+      5
+  - name: sample2
+    in: |
+      7
+      30 30 10 20 10 20 30
+    out: |
+      -1
+
+extend:
+  - type: Text
+    path: "./b"
+    in: /in/*.txt
+    out: /out/*.txt

@@ -1,0 +1,30 @@
+---
+type: Batch
+timelimit: ~
+match: Lines
+
+cases:
+  - name: sample1
+    in: |
+      mizzle 87
+      suave 86
+    out: |
+      mizzle
+  - name: sample2
+    in: |
+      o 50
+      x 50
+    out: |
+      DRAW
+  - name: sample3
+    in: |
+      ivory 70
+      standstill 89
+    out: |
+      standstill
+
+extend:
+  - type: Text
+    path: "./a"
+    in: /in/*.txt
+    out: /out/*.txt
